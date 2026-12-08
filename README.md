@@ -2,6 +2,8 @@
 
 Full-stack cinema ticket booking and theatre management platform featuring real-time seat locking, interactive auditorium seat maps, digital E-tickets, watchlists, audience reviews, and an Admin Studio dashboard.
 
+**Live Demo**: [https://moive-zcub-e.vercel.app/](https://moive-zcub-e.vercel.app/)
+
 ## Tech Stack
 
 - **Frontend (`client/`)**: React 18, Vite 6, React Router 6, Framer Motion, Chart.js (`react-chartjs-2`), Lucide React, React Toastify, Socket.IO Client, Axios
