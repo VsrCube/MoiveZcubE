@@ -9,6 +9,13 @@ import api from "../utils/api";
 import { useAuth } from "../context/AuthContext";
 import { useViewNavigate } from "../utils/useViewNavigate";
 
+const MOVIE_BANNERS = {
+  mov_neon_ronin: "/banners/neon-ronin-banner.jpg",
+  mov_iron_monsoon: "/banners/iron-monsoon-banner.jpg",
+  mov_velvet_noir: "/banners/velvet-noir-banner.jpg",
+  mov_crimson_eclipse: "/banners/crimson-eclipse-banner.jpg",
+};
+
 export default function MovieDetails() {
   const { id } = useParams();
   const { user, isAdmin } = useAuth();
@@ -119,34 +126,52 @@ export default function MovieDetails() {
         </button>
 
         <section
-          className="surface-card"
+          aria-label={movie.movieName}
           style={{
+            position: "relative",
             marginTop: "1.25rem",
-            padding: "clamp(1.5rem, 3.5vw, 2.75rem)",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-            gap: "2.25rem",
-            background:
-              "radial-gradient(circle at 85% 20%, rgba(229,9,20,0.18), transparent 55%), var(--bg-card)",
+            minHeight: "clamp(360px, 50vh, 620px)",
+            padding: "clamp(1.75rem, 4vw, 3.75rem) clamp(1.25rem, 4vw, 3.5rem)",
+            borderRadius: "clamp(18px, 2vw, 32px)",
+            overflow: "hidden",
+            display: "flex",
+            alignItems: "center",
+            background: "#050508",
           }}
         >
-          <div style={{ maxWidth: 320, marginInline: "auto", width: "100%" }}>
+          <div aria-hidden="true" style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
             <img
-              src={movie.media?.poster || "/posters/default.jpg"}
-              alt={`${movie.movieName} poster`}
+              src={MOVIE_BANNERS[movie.movieId] || movie.media?.backdrop || movie.media?.poster || "/posters/default.jpg"}
+              alt=""
               style={{
+                position: "absolute",
+                inset: 0,
                 width: "100%",
-                aspectRatio: "2 / 3",
+                height: "100%",
                 objectFit: "cover",
-                borderRadius: 16,
-                border: "1px solid rgba(255,255,255,0.16)",
-                boxShadow: "0 24px 60px rgba(0,0,0,0.75)",
-                viewTransitionName: "movie-hero-poster",
+                objectPosition: "center",
+                opacity: 0.78,
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background:
+                  "linear-gradient(96deg, rgba(3, 3, 6, 0.94) 0%, rgba(3, 3, 6, 0.78) 42%, rgba(8, 4, 7, 0.24) 76%, rgba(3, 3, 6, 0.38) 100%)",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background:
+                  "linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, transparent 25%, transparent 72%, rgba(0, 0, 0, 0.75) 100%)",
               }}
             />
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div style={{ position: "relative", zIndex: 1, maxWidth: 620, width: "100%" }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1rem" }}>
               <span className="meta-tag" style={{ background: "rgba(229, 9, 20, 0.16)", color: "#ff9aa1" }}>
                 <Star size={14} fill="#e50914" color="#e50914" />{" "}
@@ -156,7 +181,7 @@ export default function MovieDetails() {
               <span className="meta-tag">{movie.language}</span>
             </div>
 
-            <h1 tabIndex={-1} style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, marginBottom: "0.75rem" }}>
+            <h1 tabIndex={-1} style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)", fontWeight: 700, marginBottom: "0.75rem" }}>
               {movie.movieName}
             </h1>
 
@@ -188,7 +213,7 @@ export default function MovieDetails() {
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem", marginBottom: "0.65rem" }}>
                 {movie.genres.map((g) => (
-                  <span key={g} className="pill">
+                  <span key={g} className="meta-tag">
                     {g}
                   </span>
                 ))}
