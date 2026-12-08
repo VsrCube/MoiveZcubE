@@ -165,7 +165,6 @@ describe("iMovies API Integration Tests", () => {
     });
     assert.equal(lock1.status, 200);
 
-    // Second user tries to lock A1 -> 409 Conflict
     const conflict = await api(`/api/shows/${firstShowId}/lock`, {
       method: "POST",
       token: secondUserToken,
@@ -173,7 +172,6 @@ describe("iMovies API Integration Tests", () => {
     });
     assert.equal(conflict.status, 409);
 
-    // Simulated payment failure releases locks
     const failPay = await api("/api/bookings/create", {
       method: "POST",
       token: userToken,
@@ -181,7 +179,6 @@ describe("iMovies API Integration Tests", () => {
     });
     assert.equal(failPay.status, 402);
 
-    // Now second user can lock A1
     const lock2 = await api(`/api/shows/${firstShowId}/lock`, {
       method: "POST",
       token: secondUserToken,
@@ -211,7 +208,6 @@ describe("iMovies API Integration Tests", () => {
     assert.equal(bookRes.data.booking.bookingStatus, "confirmed");
     createdBookingId = bookRes.data.booking.bookingId;
 
-    // Reschedule to secondShowId
     const resched = await api(`/api/bookings/${createdBookingId}/reschedule`, {
       method: "PATCH",
       token: userToken,
@@ -220,7 +216,6 @@ describe("iMovies API Integration Tests", () => {
     assert.equal(resched.status, 200);
     assert.equal(resched.data.booking.showId, secondShowId);
 
-    // Cancel booking
     const cancel = await api(`/api/bookings/${createdBookingId}/cancel`, {
       method: "PATCH",
       token: userToken,
@@ -229,7 +224,6 @@ describe("iMovies API Integration Tests", () => {
     assert.equal(cancel.data.booking.bookingStatus, "cancelled");
     assert.equal(cancel.data.booking.paymentStatus, "refunded");
 
-    // Verify seats on secondShowId are available again
     const showCheck = await api(`/api/shows/${secondShowId}`);
     assert.equal(showCheck.data.show.tickets.B1.status, "available");
   });
@@ -254,4 +248,3 @@ describe("iMovies API Integration Tests", () => {
     assert.equal(notFound.status, 404);
   });
 });
-

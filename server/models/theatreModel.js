@@ -95,4 +95,3 @@ const theatreModel = {
 };
 
 module.exports = theatreModel;
-

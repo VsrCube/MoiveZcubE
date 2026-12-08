@@ -44,7 +44,6 @@ img {
   max-width: 100%;
 }
 
-/* Accessible focus ring across all interactive elements */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--white-solid);
   outline-offset: 3px;
@@ -64,9 +63,6 @@ img {
   white-space: nowrap;
 }
 
-/* =========================================================
-   COMPACT NON-LOOPING ROUND BORDERLESS BUTTON SYSTEM
-   ========================================================= */
 .btn {
   position: relative;
   z-index: 0;
@@ -98,8 +94,6 @@ img {
   z-index: 1;
 }
 
-/* Negative z-index within .btn's isolated stacking context ensures hover fill layers
-   paint above .btn background while staying behind BOTH child elements AND bare text nodes */
 .btn::before {
   content: "";
   position: absolute;
@@ -109,7 +103,6 @@ img {
   transition: transform 240ms var(--ease-spring);
 }
 
-/* Showcase (Landing & Home): Center-out horizontal fill */
 [data-btn-zone="showcase"] .btn::before,
 .btn::before {
   transform: scaleX(0);
@@ -121,7 +114,6 @@ img {
   transform: scaleX(1);
 }
 
-/* User Side: Left-to-right side sweep fill */
 [data-btn-zone="user"] .btn {
   border-radius: 999px;
 }
@@ -135,7 +127,6 @@ img {
   transform: scaleX(1);
 }
 
-/* Admin Studio: Bottom-to-top shutter fill */
 [data-btn-zone="admin"] .btn {
   border-radius: 999px;
 }
@@ -149,7 +140,6 @@ img {
   transform: scaleY(1);
 }
 
-/* Stationary hitbox on hover (no translateY(-2px) edge loop); micro press only on :active */
 .btn:active:not(:disabled) {
   transform: scale(0.98);
 }
@@ -235,7 +225,6 @@ img {
   font-size: 0.94rem;
 }
 
-/* Lightweight Borderless Round Filter Chips & Circular Icon Controls */
 .chip-btn {
   display: inline-flex;
   align-items: center;
@@ -293,7 +282,6 @@ img {
   color: var(--white-ink);
 }
 
-/* Top-right dual auth pill with sleek continuous liquid-glass slider */
 .liquid-auth-dock {
   position: relative;
   display: inline-flex;
@@ -352,9 +340,6 @@ img {
     opacity 160ms ease;
 }
 
-/* =========================================================
-   NAVBAR & NAVIGATION LINKS
-   ========================================================= */
 .navbar {
   position: sticky;
   top: 0;
@@ -431,7 +416,6 @@ img {
     opacity 180ms ease;
 }
 
-/* Fading directional capsule border ring on the sliding pill */
 .nav-glow-slider::before {
   content: "";
   position: absolute;
@@ -449,7 +433,6 @@ img {
   pointer-events: none;
 }
 
-/* Glowing edge accent tick traveling with the sliding pill */
 .nav-glow-slider::after {
   content: "";
   position: absolute;
@@ -490,9 +473,6 @@ img {
   filter: drop-shadow(0 0 8px rgba(255, 82, 92, 0.85));
 }
 
-/* =========================================================
-   CARDS, SURFACES & HOVER ANIMATIONS
-   ========================================================= */
 .surface-card {
   position: relative;
   background: rgba(14, 14, 19, 0.9);
@@ -630,9 +610,6 @@ img {
   }
 }
 
-/* =========================================================
-   FORMS & ACCESSIBLE INPUTS
-   ========================================================= */
 .form-field {
   display: flex;
   flex-direction: column;
@@ -719,7 +696,6 @@ img {
   color: var(--white-ink);
 }
 
-/* Clean Minimal Typographic Eyebrow & Borderless Metadata Tags (replaces boxy pills) */
 .eyebrow-label {
   display: inline-flex;
   align-items: center;
@@ -757,7 +733,6 @@ img {
   border: none;
 }
 
-/* Slim Custom Scrollbar for Notification Popover & Panels */
 .notif-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
@@ -781,7 +756,6 @@ img {
   background: rgba(255, 255, 255, 0.34);
 }
 
-/* Sleek Borderless Frosted Toastify Theme & Smooth Slide */
 .Toastify__toast-container {
   padding: 0.75rem;
 }
@@ -804,9 +778,6 @@ img {
   opacity: 0.85;
 }
 
-/* =========================================================
-   SEAT GRID HOVER & SELECTION ANIMATIONS
-   ========================================================= */
 .seat-btn {
   width: 36px;
   height: 34px;
@@ -857,9 +828,6 @@ img {
   cursor: not-allowed;
 }
 
-/* =========================================================
-   ANIMATED SEARCH BAR GRADIENT BORDER
-   ========================================================= */
 .search-orbit-wrap {
   position: relative;
   display: flex;
@@ -925,9 +893,6 @@ img {
   }
 }
 
-/* =========================================================
-   ADMIN STUDIO DASHBOARD SHELL & RESPONSIVE DATA TABLE
-   ========================================================= */
 .admin-studio-canvas {
   min-height: calc(100vh - 110px);
   padding: clamp(0.85rem, 2vw, 1.5rem);
@@ -1077,7 +1042,6 @@ img {
   transform: scale(0.98);
 }
 
-/* Responsive accessible data table (per Modern Web Guidance) */
 .admin-table-wrap {
   overflow: auto;
   max-inline-size: 100%;
@@ -1210,9 +1174,6 @@ img {
   }
 }
 
-/* =========================================================
-   ANIMATED WIREFRAME MICRO-KINETIC ICON SYSTEM
-   ========================================================= */
 .ki-svg {
   transform-box: fill-box;
   transform-origin: center;
@@ -1291,7 +1252,6 @@ img {
   }
 }
 
-/* Interactive triggers: fire cleanly once per hover / focus / active transition */
 :where(button, a, .nav-link, .admin-rail-btn, .icon-btn, .chip-btn, .btn):is(:hover, :focus-visible, .active, .is-active) .ki-bell {
   animation: kiBellSwing 520ms var(--ease-spring);
 }
@@ -1345,7 +1305,6 @@ img {
   transform: translateY(2.5px);
 }
 
-/* Custom Animated Select Picker (Arrow rotate + smooth downward pull-out & upward pull-back) */
 .animated-select-root {
   position: relative;
   display: inline-block;
@@ -1455,9 +1414,6 @@ img {
   transform: scale(1.09);
 }
 
-/* =========================================================
-   VIEW TRANSITIONS + REDUCED MOTION SAFEGUARDS
-   ========================================================= */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 240ms;

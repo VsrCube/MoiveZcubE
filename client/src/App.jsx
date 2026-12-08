@@ -43,7 +43,7 @@ function AppShell() {
       {!isStandalone && <Navbar />}
       <Suspense fallback={<Loader />}>
         <Routes location={location} key={location.pathname}>
-            {/* Intro Landing Page & Public Movie Catalog */}
+
             <Route path="/" element={<WelcomeLanding />} />
             <Route path="/home" element={<Landing />} />
             <Route path="/movies" element={<Landing />} />
@@ -51,13 +51,11 @@ function AppShell() {
             <Route path="/shows/:movieId" element={<MovieShows />} />
             <Route path="/seats/:showId" element={<SeatsPage />} />
 
-            {/* Separate Professional Auth Pages */}
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/register" element={<AdminRegister />} />
 
-            {/* Protected Customer Routes */}
             <Route
               path="/bookings"
               element={
@@ -91,7 +89,6 @@ function AppShell() {
               }
             />
 
-            {/* Protected Admin Routes */}
             <Route
               path="/admin"
               element={
@@ -133,7 +130,6 @@ function AppShell() {
               }
             />
 
-            {/* Custom 404 Error Page */}
             <Route path="/404" element={<NotFound />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
@@ -161,4 +157,3 @@ export default function App() {
     </AuthProvider>
   );
 }
-

@@ -64,4 +64,3 @@ function deleteTheatre(req, res) {
 }
 
 module.exports = { getTheatres, getTheatreById, addTheatre, updateTheatre, deleteTheatre };
-

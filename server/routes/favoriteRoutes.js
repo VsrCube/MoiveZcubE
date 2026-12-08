@@ -9,4 +9,3 @@ router.post("/toggle", fetchUser, toggleFavorite);
 router.delete("/:movieId", fetchUser, removeFavorite);
 
 module.exports = router;
-

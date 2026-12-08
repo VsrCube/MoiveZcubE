@@ -1,10 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-/**
- * Single crisp compositor entry animation respecting prefers-reduced-motion
- * and routing keyboard focus to the newly entered view's primary heading.
- */
 export default function PageTransition({ children, className = "" }) {
   const prefersReduced = useReducedMotion();
   const wrapperRef = useRef(null);

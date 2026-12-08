@@ -88,7 +88,7 @@ export function AuthProvider({ children }) {
     try {
       await api.post(user?.role === "admin" ? "/auth/admin/logout" : "/auth/logout");
     } catch {
-      // Ignore network errors on logout
+
     }
     clearSession();
   };
@@ -120,4 +120,3 @@ export function AuthProvider({ children }) {
 export function useAuth() {
   return useContext(AuthContext);
 }
-

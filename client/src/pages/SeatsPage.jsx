@@ -35,7 +35,7 @@ export default function SeatsPage() {
   const [show, setShow] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedSeats, setSelectedSeats] = useState([]);
-  const [step, setStep] = useState("select"); // "select" | "payment" | "confirmed"
+  const [step, setStep] = useState("select");
   const [lockExpiresAt, setLockExpiresAt] = useState(null);
   const [secondsLeft, setSecondsLeft] = useState(0);
 
@@ -181,7 +181,7 @@ export default function SeatsPage() {
       const res = await api.post(`/shows/${showId}/unlock`, { seatIds: selectedSeats });
       setShow(res.data.show);
     } catch {
-      // ignore
+
     }
     setLockExpiresAt(null);
     setPaymentError("");
@@ -251,7 +251,6 @@ export default function SeatsPage() {
           )}
         </div>
 
-        {/* Header Info */}
         <section className="surface-card" style={{ padding: "1.25rem 1.5rem", marginBottom: "1.75rem" }}>
           <h1 tabIndex={-1} style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)", fontWeight: 700 }}>
             {show.movieName}
@@ -261,7 +260,6 @@ export default function SeatsPage() {
           </p>
         </section>
 
-        {/* STEP 3: CONFIRMED E-TICKET */}
         {step === "confirmed" && confirmedBooking ? (
           <section
             className="surface-card"
@@ -336,10 +334,10 @@ export default function SeatsPage() {
               alignItems: "start",
             }}
           >
-            {/* Left Area: Seat Map OR Payment Form */}
+
             {step === "select" ? (
               <section className="surface-card" style={{ padding: "1.5rem", overflowX: "auto" }}>
-                {/* Curved Screen Graphic */}
+
                 <div style={{ textAlign: "center", marginBottom: "2rem" }}>
                   <div
                     style={{
@@ -356,7 +354,6 @@ export default function SeatsPage() {
                   </span>
                 </div>
 
-                {/* Seat Tiers */}
                 <div style={{ display: "flex", flexDirection: "column", gap: "1.6rem" }}>
                   {groupedTiers.map((tier) => (
                     <div key={tier.key}>
@@ -427,7 +424,6 @@ export default function SeatsPage() {
                   ))}
                 </div>
 
-                {/* Legend */}
                 <div
                   style={{
                     display: "flex",
@@ -456,7 +452,7 @@ export default function SeatsPage() {
                 </div>
               </section>
             ) : (
-              /* Payment Checkout Panel */
+
               <section className="surface-card" style={{ padding: "1.75rem" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
                   <h2 style={{ fontSize: "1.35rem", display: "flex", alignItems: "center", gap: 8 }}>
@@ -608,7 +604,6 @@ export default function SeatsPage() {
               </section>
             )}
 
-            {/* Right Sidebar: Booking Summary */}
             <aside className="surface-card" style={{ padding: "1.5rem", position: "sticky", top: 90 }}>
               <h2 style={{ fontSize: "1.2rem", marginBottom: "1rem" }}>Booking Summary</h2>
 
@@ -679,4 +674,3 @@ export default function SeatsPage() {
     </PageTransition>
   );
 }
-

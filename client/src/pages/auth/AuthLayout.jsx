@@ -47,7 +47,7 @@ export default function AuthLayout({ mode = "login", role = "user", children }) 
           overflow: "hidden",
         }}
       >
-        {/* 5 Crisp Rotating Widescreen Background Images (distinct sets for Customer vs Admin) */}
+
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
           <AnimatePresence mode="sync">
             <motion.img
@@ -69,7 +69,6 @@ export default function AuthLayout({ mode = "login", role = "user", children }) 
             />
           </AnimatePresence>
 
-          {/* Subtle editorial vignette so text stays crisp without muting the background */}
           <div
             style={{
               position: "absolute",
@@ -80,7 +79,6 @@ export default function AuthLayout({ mode = "login", role = "user", children }) 
           />
         </div>
 
-        {/* Left Editorial Showcase Panel (with center vertical divider line) */}
         <section
           aria-label="iMovies Platform Highlights"
           style={{
@@ -182,7 +180,6 @@ export default function AuthLayout({ mode = "login", role = "user", children }) 
           </div>
         </section>
 
-        {/* Right Form Workspace */}
         <section
           style={{
             position: "relative",

@@ -20,4 +20,3 @@ router.get("/notifications", fetchUser, getNotifications);
 router.post("/notifications/read", fetchUser, markNotificationsRead);
 
 module.exports = router;
-

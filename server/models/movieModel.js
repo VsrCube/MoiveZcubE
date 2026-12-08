@@ -133,4 +133,3 @@ const movieModel = {
 };
 
 module.exports = movieModel;
-

@@ -153,4 +153,3 @@ function closeDb() {
 }
 
 module.exports = { connectDb, getDb, closeDb };
-

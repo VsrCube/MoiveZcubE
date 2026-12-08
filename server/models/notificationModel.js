@@ -29,4 +29,3 @@ const notificationModel = {
 };
 
 module.exports = notificationModel;
-

@@ -11,4 +11,3 @@ router.get("/me", requireAdmin, adminAuth.me);
 router.get("/analytics", requireAdmin, getAdminAnalytics);
 
 module.exports = router;
-

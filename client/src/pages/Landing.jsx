@@ -191,10 +191,10 @@ export default function Landing() {
   return (
     <PageTransition>
       <main className="container" style={{ paddingTop: "1.25rem" }}>
-        {/* Cinematic Featured Hero */}
+
         {activeHero && (
           <section aria-label="Featured Premiere" style={{ marginBottom: "2.5rem" }}>
-            {/* Banner stage ONLY (keeps cycling controls cleanly below) */}
+
             <div
               style={{
                 position: "relative",
@@ -207,7 +207,7 @@ export default function Landing() {
                 background: "#050508",
               }}
             >
-              {/* Smooth Crossfading Widescreen Banner Background */}
+
               <div aria-hidden="true" style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
                 <AnimatePresence mode="sync">
                   <motion.img
@@ -229,7 +229,6 @@ export default function Landing() {
                   />
                 </AnimatePresence>
 
-                {/* Directional contrast scrim + crimson depth (dark left for copy, open artwork right) */}
                 <div
                   style={{
                     position: "absolute",
@@ -333,7 +332,6 @@ export default function Landing() {
               </div>
             </div>
 
-            {/* Bar-Filling Progress & Swipe Navigation Controls (cleanly outside banner) */}
             {featuredMovies.length > 1 && (
               <div
                 style={{
@@ -416,7 +414,6 @@ export default function Landing() {
           </section>
         )}
 
-        {/* Search & Filter Bar */}
         <section aria-label="Search and filter movies" style={{ marginBottom: "2rem" }}>
           <div
             style={{
@@ -479,7 +476,6 @@ export default function Landing() {
             </div>
           </div>
 
-          {/* Multi-Genre Filter Pills & Reset Control */}
           <div
             role="group"
             aria-label="Genre filter"
@@ -514,7 +510,6 @@ export default function Landing() {
           </div>
         </section>
 
-          {/* Movies Grid */}
         <section aria-label="Now Showing Movies">
           <div
             style={{
@@ -591,4 +586,3 @@ export default function Landing() {
     </PageTransition>
   );
 }
-

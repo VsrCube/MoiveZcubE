@@ -186,7 +186,6 @@ function getAdminAnalytics(_req, res) {
     0
   );
 
-  // Revenue by movie
   const movieRevenueMap = {};
   for (const m of movies) {
     movieRevenueMap[m.movieName] = 0;
@@ -195,7 +194,6 @@ function getAdminAnalytics(_req, res) {
     movieRevenueMap[b.movieName] = (movieRevenueMap[b.movieName] || 0) + Number(b.totalAmount || 0);
   }
 
-  // Theatre occupancy
   const theatreOccupancy = theatres.map((t) => {
     const theatreShows = shows.filter((s) => s.theatreId === t.theatreId);
     let totalSeats = 0;
@@ -243,4 +241,3 @@ module.exports = {
   markNotificationsRead,
   getAdminAnalytics,
 };
-

@@ -92,7 +92,6 @@ export default function MovieShows() {
           <ArrowLeft size={16} /> Back to {movie.movieName}
         </button>
 
-        {/* Movie Header Banner */}
         <section
           className="surface-card"
           style={{
@@ -129,7 +128,6 @@ export default function MovieShows() {
           </div>
         </section>
 
-        {/* Date Selector Strip */}
         {dates.length > 0 && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", marginBlock: "1.75rem" }}>
             {dates.map((d) => {
@@ -153,7 +151,6 @@ export default function MovieShows() {
           </div>
         )}
 
-        {/* Theatre & Showtime Cards */}
         {groupedByTheatre.length === 0 ? (
           <div className="surface-card" style={{ padding: "3rem", textAlign: "center" }}>
             <Calendar size={34} color="var(--red-primary)" style={{ marginBottom: "0.75rem" }} />
@@ -251,4 +248,3 @@ export default function MovieShows() {
     </PageTransition>
   );
 }
-

@@ -29,4 +29,3 @@ function removeFavorite(req, res) {
 }
 
 module.exports = { getFavorites, toggleFavorite, removeFavorite };
-

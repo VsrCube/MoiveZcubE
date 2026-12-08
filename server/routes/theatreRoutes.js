@@ -11,4 +11,3 @@ router.put("/:id", requireAdmin, updateTheatre);
 router.delete("/:id", requireAdmin, deleteTheatre);
 
 module.exports = router;
-

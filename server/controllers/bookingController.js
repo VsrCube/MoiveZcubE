@@ -40,7 +40,6 @@ function createBooking(req, res) {
     selectedSeats.push({ seatId: seat.seatId, tier: seat.tier, price: seat.price });
   }
 
-  // Simulated payment failure path: automatically release locked seats
   if (simulateFail) {
     unlockSeats({ showId, seatIds, userEmail: normalizedEmail, io });
     return res.status(402).json({
@@ -191,7 +190,6 @@ function rescheduleBooking(req, res) {
   const neededCount = (booking.ticketsData || []).length;
   const targetTickets = { ...targetShow.tickets };
 
-  // Try matching same seat IDs first; otherwise auto-assign contiguous available seats
   let assignedSeats = [];
   const sameSeatsAvailable = (booking.ticketsData || []).every(
     (s) => targetTickets[s.seatId] && targetTickets[s.seatId].status === "available"
@@ -212,7 +210,6 @@ function rescheduleBooking(req, res) {
     });
   }
 
-  // Free old show seats
   const oldShow = getLiveShow(booking.showId);
   if (oldShow) {
     const oldTickets = { ...oldShow.tickets };
@@ -229,7 +226,6 @@ function rescheduleBooking(req, res) {
     emitSeatUpdate(req.app.get("io"), oldShow.showId, oldTickets);
   }
 
-  // Book target show seats
   const newTicketsData = assignedSeats.map((seat) => {
     targetTickets[seat.seatId] = {
       ...seat,
@@ -267,4 +263,3 @@ module.exports = {
   cancelBooking,
   rescheduleBooking,
 };
-

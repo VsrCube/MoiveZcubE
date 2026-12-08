@@ -19,4 +19,3 @@ router.patch("/:bookingId/cancel", fetchUser, cancelBooking);
 router.patch("/:bookingId/reschedule", fetchUser, rescheduleBooking);
 
 module.exports = router;
-

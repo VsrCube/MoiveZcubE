@@ -118,7 +118,6 @@ export default function MovieDetails() {
           <ArrowLeft size={16} /> Back to Movies
         </button>
 
-        {/* Hero Detail Card */}
         <section
           className="surface-card"
           style={{
@@ -229,7 +228,6 @@ export default function MovieDetails() {
           </div>
         </section>
 
-        {/* Audience Reviews */}
         <section style={{ marginTop: "2.75rem", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1.75rem" }}>
           {!isAdmin && (
           <div className="surface-card" style={{ padding: "1.5rem", alignSelf: "start" }}>
@@ -328,4 +326,3 @@ export default function MovieDetails() {
     </PageTransition>
   );
 }
-

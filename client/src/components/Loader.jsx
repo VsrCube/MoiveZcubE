@@ -36,4 +36,3 @@ export default function Loader({ label = "Loading cinema experience..." }) {
     </div>
   );
 }
-

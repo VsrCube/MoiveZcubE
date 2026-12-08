@@ -10,4 +10,3 @@ router.post("/add", fetchUser, addReview);
 router.delete("/:id", fetchUser, deleteReview);
 
 module.exports = router;
-

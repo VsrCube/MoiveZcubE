@@ -131,4 +131,3 @@ export default function MovieCard({ movie, isFavorite, onToggleFavorite }) {
     </div>
   );
 }
-

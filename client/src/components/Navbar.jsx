@@ -109,7 +109,7 @@ export default function Navbar() {
         await api.post("/auth/notifications/read");
         setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
       } catch {
-        // ignore
+
       }
     }
   };
@@ -372,4 +372,3 @@ export default function Navbar() {
     </header>
   );
 }
-

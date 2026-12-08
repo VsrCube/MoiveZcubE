@@ -66,7 +66,6 @@ async function createApp({ dbPath } = {}) {
   app.use(express.json({ limit: "1mb" }));
   app.use(cookieParser());
 
-  // Rate limit auth endpoints gently in production (bypass high limit during local tests)
   const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: process.env.NODE_ENV === "test" ? 1000 : 120,
@@ -110,4 +109,3 @@ if (require.main === module) {
 }
 
 module.exports = { createApp, startServer };
-

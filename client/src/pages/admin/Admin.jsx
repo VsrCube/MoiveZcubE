@@ -92,7 +92,6 @@ export default function Admin({ initialTab = "overview" }) {
   const [bookings, setBookings] = useState([]);
   const [reviews, setReviews] = useState([]);
 
-  // Add Movie state
   const [movieForm, setMovieForm] = useState({
     movieName: "",
     description: "",
@@ -106,7 +105,6 @@ export default function Admin({ initialTab = "overview" }) {
     featured: false,
   });
 
-  // Add Theatre state
   const [theatreForm, setTheatreForm] = useState({
     theatreName: "",
     location: "",
@@ -121,7 +119,6 @@ export default function Admin({ initialTab = "overview" }) {
     lowerSeatPrice: 190,
   });
 
-  // Add Show state
   const [showForm, setShowForm] = useState({
     movieId: "",
     theatreId: "",
@@ -426,7 +423,7 @@ export default function Admin({ initialTab = "overview" }) {
         <div className="admin-studio-shell">
           <main className="admin-studio-workspace">
             <div className="admin-studio-body">
-              {/* GREETING + TITLE + SEARCH + ACTIONS */}
+
               <div
                 style={{
                   display: "flex",
@@ -489,7 +486,6 @@ export default function Admin({ initialTab = "overview" }) {
                 </div>
               </div>
 
-              {/* SECTION PILLS FOR QUICK TAB SWITCHING */}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
                 {tabs.map((t) => (
                   <button
@@ -505,12 +501,9 @@ export default function Admin({ initialTab = "overview" }) {
                 ))}
               </div>
 
-              {/* =================================================
-                  OVERVIEW TAB
-                 ================================================= */}
               {tab === "overview" && analytics && (
                 <>
-                  {/* 4 KPI METRIC CARDS */}
+
                   <section aria-label="Key studio metrics" className="admin-kpi-grid">
                     <div className="admin-kpi-card">
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -648,9 +641,8 @@ export default function Admin({ initialTab = "overview" }) {
                     </div>
                   </section>
 
-                  {/* MIDDLE SPLIT: CHART + STUDIO ASSISTANT */}
                   <div className="admin-split-grid">
-                    {/* LEFT: REVENUE PERFORMANCE AREA CHART */}
+
                     <section className="admin-panel" aria-label="Box-office performance chart">
                       <div
                         style={{
@@ -746,7 +738,6 @@ export default function Admin({ initialTab = "overview" }) {
                       </div>
                     </section>
 
-                    {/* RIGHT: THEATRE SEAT OCCUPANCY */}
                     <section className="admin-panel" aria-label="Seats sold by theatre">
                       <div style={{ marginBottom: "0.85rem" }}>
                         <h2 style={{ fontSize: "1.05rem", fontWeight: 600 }}>Seats Sold by Theatre</h2>
@@ -791,7 +782,6 @@ export default function Admin({ initialTab = "overview" }) {
                     </section>
                   </div>
 
-                  {/* BOTTOM FULL-WIDTH TRANSACTION HISTORY / RECENT BOOKINGS TABLE */}
                   <section className="admin-panel" aria-labelledby="admin-transactions-title">
                     <div
                       style={{
@@ -901,9 +891,6 @@ export default function Admin({ initialTab = "overview" }) {
                 </>
               )}
 
-              {/* =================================================
-                  MOVIES TAB
-                 ================================================= */}
               {tab === "movies" && (
                 <div
                   style={{
@@ -1051,9 +1038,6 @@ export default function Admin({ initialTab = "overview" }) {
                 </div>
               )}
 
-              {/* =================================================
-                  THEATRES TAB
-                 ================================================= */}
               {tab === "theatres" && (
                 <div
                   style={{
@@ -1153,9 +1137,6 @@ export default function Admin({ initialTab = "overview" }) {
                 </div>
               )}
 
-              {/* =================================================
-                  SHOWS TAB
-                 ================================================= */}
               {tab === "shows" && (
                 <div
                   style={{
@@ -1251,9 +1232,6 @@ export default function Admin({ initialTab = "overview" }) {
                 </div>
               )}
 
-              {/* =================================================
-                  BOOKINGS LEDGER TAB
-                 ================================================= */}
               {tab === "bookings" && (
                 <section className="admin-panel" aria-labelledby="admin-bookings-tab-heading">
                   <div
@@ -1335,9 +1313,6 @@ export default function Admin({ initialTab = "overview" }) {
                 </section>
               )}
 
-              {/* =================================================
-                  REVIEWS MODERATION TAB
-                 ================================================= */}
               {tab === "reviews" && (
                 <section style={{ display: "grid", gap: "0.85rem" }}>
                   {filteredReviews.length === 0 ? (

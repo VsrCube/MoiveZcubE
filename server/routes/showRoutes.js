@@ -22,4 +22,3 @@ router.post("/:showId/lock", fetchUser, lockShowSeats);
 router.post("/:showId/unlock", fetchUser, unlockShowSeats);
 
 module.exports = router;
-

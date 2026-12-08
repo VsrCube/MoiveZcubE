@@ -382,4 +382,3 @@ export default function AuthForm({ mode = "login", role = "user" }) {
     </div>
   );
 }
-

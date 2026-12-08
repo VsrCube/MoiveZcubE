@@ -52,4 +52,3 @@ function deleteReview(req, res) {
 }
 
 module.exports = { getMovieReviews, getAllReviews, addReview, deleteReview };
-

@@ -11,4 +11,3 @@ router.put("/:id", requireAdmin, updateMovie);
 router.delete("/:id", requireAdmin, deleteMovie);
 
 module.exports = router;
-

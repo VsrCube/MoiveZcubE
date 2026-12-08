@@ -20,7 +20,6 @@ function formatLocalDate(offsetDays = 0) {
 async function seedDatabase() {
   const salt = await bcrypt.genSalt(10);
 
-  // Seed default demo user and admin if none exist
   let demoUser = userModel.findByEmail("sarah@imovies.app");
   if (!demoUser && userModel.count() === 0) {
     const hash = await bcrypt.hash("MovieFan@123", salt);
@@ -43,7 +42,7 @@ async function seedDatabase() {
   }
 
   if (movieModel.count() > 0) {
-    // Upgrade any legacy .svg poster paths to real .jpg posters
+
     const db = getDb();
     db.prepare("UPDATE movies SET media = REPLACE(media, '.svg', '.jpg') WHERE media LIKE '%.svg%'").run();
     return;
@@ -237,7 +236,7 @@ async function seedDatabase() {
 
   seededMovies.forEach((movie, mIdx) => {
     dates.forEach((date, dIdx) => {
-      // Assign 2 theatres per movie per day for rich realistic selection
+
       const tA = theatres[(mIdx + dIdx) % theatres.length];
       const tB = theatres[(mIdx + dIdx + 1) % theatres.length];
 
@@ -248,7 +247,7 @@ async function seedDatabase() {
         ];
         showTimesForTheatre.forEach((time, sOffset) => {
           const tickets = showModel.generateTicketsFromTheatre(theatre);
-          // Pre-book a few seats on first shows so seat map looks lively
+
           if (dIdx === 0 && sOffset === 0) {
             ["C4", "C5", "D4", "D5"].forEach((sid) => {
               if (tickets[sid]) {
@@ -271,7 +270,6 @@ async function seedDatabase() {
     });
   });
 
-  // Seed initial reviews
   reviewModel.create({
     movieId: "mov_crimson_eclipse",
     userEmail: "sarah@imovies.app",
@@ -294,7 +292,6 @@ async function seedDatabase() {
     comment: "Electric choreography and analog texture that feels genuinely fresh.",
   });
 
-  // Seed one past/sample booking for demo user so Bookings & Admin Analytics have immediate real data
   if (demoUser && createdShows[0]) {
     const firstShow = createdShows[0];
     bookingModel.create({
@@ -322,4 +319,3 @@ async function seedDatabase() {
 }
 
 module.exports = { seedDatabase, formatLocalDate };
-

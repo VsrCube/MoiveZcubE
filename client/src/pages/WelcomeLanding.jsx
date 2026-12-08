@@ -86,7 +86,7 @@ export default function WelcomeLanding() {
           overflow: "hidden",
         }}
       >
-        {/* Full-bleed experimental rotating cinema background + smooth swap transition */}
+
         <div
           aria-hidden="true"
           style={{
@@ -116,7 +116,6 @@ export default function WelcomeLanding() {
             />
           </AnimatePresence>
 
-          {/* Editorial contrast vignette + crimson atmosphere over background */}
           <div
             style={{
               position: "absolute",
@@ -135,7 +134,6 @@ export default function WelcomeLanding() {
           />
         </div>
 
-        {/* Top Header: Brand Left + Continuous Liquid-Glass Auth Switcher Right */}
         <header
           style={{
             position: "relative",
@@ -189,7 +187,6 @@ export default function WelcomeLanding() {
           </nav>
         </header>
 
-        {/* Hero Grid: Left Copy + Round Red CTA | Right Top-to-Bottom Vertical Feature Ticker */}
         <section
           aria-label="Welcome to iMovies"
           style={{
@@ -255,7 +252,6 @@ export default function WelcomeLanding() {
             </div>
           </motion.div>
 
-          {/* Vertical Top-to-Bottom 1-by-1 Scrolling Feature Showcase synced with background */}
           <div
             aria-live="polite"
             aria-label="Cinema highlights"

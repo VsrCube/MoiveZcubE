@@ -55,4 +55,3 @@ const favoriteModel = {
 };
 
 module.exports = favoriteModel;
-

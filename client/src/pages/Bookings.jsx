@@ -92,7 +92,7 @@ function HoldToCancelButton({ bookingId, onConfirm }) {
         color: holding || progress > 0.35 ? "#ffffff" : "#fca5a5",
       }}
     >
-      {/* Animated Crimson Bar Fill */}
+
       <span
         aria-hidden="true"
         style={{
@@ -271,7 +271,6 @@ export default function Bookings() {
           </div>
         )}
 
-        {/* Reschedule Picker Panel */}
         {rescheduleTarget && (
           <div
             role="dialog"
@@ -327,4 +326,3 @@ export default function Bookings() {
     </PageTransition>
   );
 }
-

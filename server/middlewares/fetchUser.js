@@ -43,4 +43,3 @@ function requireAdmin(req, res, next) {
 }
 
 module.exports = { signToken, fetchUser, requireAdmin, getJwtSecret };
-

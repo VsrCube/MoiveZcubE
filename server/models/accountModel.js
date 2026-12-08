@@ -1,10 +1,6 @@
 const { v4: uuidv4 } = require("uuid");
 const { getDb } = require("../config/db");
 
-/**
- * Shared account repository for both `users` and `admins` tables
- * to avoid duplicating auth CRUD logic across roles.
- */
 function createAccountStore(tableName, includePhone = false) {
   return {
     findByEmail(email) {
@@ -69,4 +65,3 @@ function createAccountStore(tableName, includePhone = false) {
 }
 
 module.exports = { createAccountStore };
-

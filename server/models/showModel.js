@@ -1,10 +1,6 @@
 const { v4: uuidv4 } = require("uuid");
 const { getDb } = require("../config/db");
 
-/**
- * Generates initial seat map from a theatre's tier configuration.
- * Tiers: balcony (rows A..), middle (next rows..), lower (final rows..).
- */
 function generateTicketsFromTheatre(theatre) {
   const tiers = [
     { key: "balcony", cfg: theatre.balconySeats, price: theatre.balconySeatPrice },
@@ -13,7 +9,7 @@ function generateTicketsFromTheatre(theatre) {
   ];
 
   const tickets = {};
-  let rowAscii = 65; // 'A'
+  let rowAscii = 65;
 
   for (const tier of tiers) {
     const rows = Number(tier.cfg?.rows || 2);
@@ -134,4 +130,3 @@ const showModel = {
 };
 
 module.exports = showModel;
-

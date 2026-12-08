@@ -355,4 +355,3 @@ export const Wallet = withKinetic(LWallet, "ki-pop");
 export const X = withKinetic(LX, "ki-pop");
 export const XCircle = withKinetic(LXCircle, "ki-pop");
 export const Zap = withKinetic(LZap, "ki-sparkle");
-
